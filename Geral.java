@@ -1,9 +1,18 @@
-//import java.io.BufferedReader;
-//import java.io.FileReader;
-//import java.io.IOException;
-
 public class Geral extends Pessoa{
-     public Geral(String matricula, String nome, String email, String senha, String cargo, String turma, String setor) {
-        super(matricula, nome, email, senha, cargo, turma, setor);
+    private String setor;
+
+    public Geral(String matricula, String nome, String email, String senha, String cargo, String setor) {
+        super(matricula, nome, email, senha, cargo);
+        this.setor = setor;
+    }
+
+    @Override
+    public String getSetor(){
+        return setor;
+    }
+
+    @Override
+    public void atualizaSetorTurma(String[] dados){
+        this.setor = dados[6];
     }
 }
