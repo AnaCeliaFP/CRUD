@@ -53,6 +53,29 @@ public class Pessoa {
         }
     }
 
+    //Deletar
+    public static void deletar(Pessoa pessoaRemover) {
+        listaPessoa.remove(pessoaRemover);
+
+        try (BufferedWriter remover = new BufferedWriter(new FileWriter("pessoal.csv"))) {
+            remover.write("matrícula;nome;email;senha;cargo;turma;setor");
+            remover.newLine();
+
+            for (int i=0; i<listaPessoa.size(); i++) {
+                Pessoa p = listaPessoa.get(i);
+                String linha = p.matricula + ";" + p.nome + ";" + p.email + ";" +
+                            p.senha + ";" + p.cargo + ";" +
+                            p.getTurma() + ";" + p.getSetor();
+
+                remover.write(linha);
+                remover.newLine();
+            }
+
+        } catch (IOException e) {
+            System.out.println("Erro ao escrever no arquivo");
+        }
+    }
+
     //atualiza e escreve no arquivo
     public void atualizar(Pessoa pessoaAtualizada, String[] novosDados) {
         pessoaAtualizada.matricula = novosDados[0];

@@ -5,6 +5,8 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
 public class Crud extends JFrame {
+    private JTable tabela;
+    private DefaultTableModel modelo;
     private Container container = getContentPane();
     private GridBagLayout layout = new GridBagLayout();
     private GridBagConstraints restricoes = new GridBagConstraints();
@@ -13,26 +15,40 @@ public class Crud extends JFrame {
     private JButton botaoSalvar, botaoDeletar, botaoAtualizar, botaoProcurar;
 
     //imprime a tabela
-    private JScrollPane tabela(){
+    private JScrollPane tabela() {
         String[] coluna = {"Matricula", "Nome", "Email", "Cargo", "Senha", "Turma", "Setor"};
 
-        DefaultTableModel modelo = new DefaultTableModel(coluna, 0){
+        modelo = new DefaultTableModel(coluna, 0){
             @Override
             public boolean isCellEditable(int row, int column){
                 return false;
             }
         };
 
-        for(int i=0; i<Pessoa.listaPessoa.size(); i++){
-            Pessoa d = Pessoa.listaPessoa.get(i);
-            String[] linha = {d.getMatricula(), d.getNome(), d.getEmail(), d.getCargo(), d.getSenha(), d.getTurma(), d.getSetor()};
+        for (Pessoa p : Pessoa.listaPessoa) {
+            String[] linha = {
+                p.getMatricula(), p.getNome(), p.getEmail(),
+                p.getCargo(), p.getSenha(), p.getTurma(), p.getSetor()
+            };
             modelo.addRow(linha);
         }
 
-        JTable tabela = new JTable(modelo);
-        JScrollPane scroll = new JScrollPane(tabela);
-        return scroll;
+        tabela = new JTable(modelo);
+        return new JScrollPane(tabela);
     }
+
+    private void atualizarTabela() {
+        modelo.setRowCount(0);
+
+        for (Pessoa p : Pessoa.listaPessoa) {
+            String[] linha = {
+                p.getMatricula(), p.getNome(), p.getEmail(),
+                p.getCargo(), p.getSenha(), p.getTurma(), p.getSetor()
+            };
+            modelo.addRow(linha);
+        }
+    }
+
 
     //imprime o formulario de cadastro
     private JPanel cadastrarUsuario(){
@@ -88,14 +104,45 @@ public class Crud extends JFrame {
         return painel;
     }
 
-    //so para ilutrar, falta implementar
-    private JPanel botoesUsuario(){
+    //Botoes
+    private JPanel botoesUsuario() {
         JPanel painel = new JPanel(new GridLayout(7, 2, 10, 10));
+
         botaoDeletar = new JButton("Deletar");
+
+        botaoDeletar.addActionListener(e -> {
+            int linha = tabela.getSelectedRow(); //Qual linha o usuário clicou
+
+            //Nada selecionado
+            if (linha == -1) {
+                JOptionPane.showMessageDialog(null, "Selecione uma pessoa!");
+                return;
+            }
+
+            //Pega os dados da pessoa selecionada
+            Pessoa p = Pessoa.listaPessoa.get(linha);
+            String nome = p.getNome();
+
+            //Confirmação
+            int opcao = JOptionPane.showConfirmDialog(
+                null,
+                "Tem certeza que deseja deletar " + nome + "?",
+                "Confirmação",
+                JOptionPane.YES_NO_OPTION
+            );
+
+            if (opcao == JOptionPane.YES_OPTION) {
+                Pessoa.deletar(p);
+                atualizarTabela();
+                JOptionPane.showMessageDialog(null, "Deletado!");
+            }
+        });
+
         painel.add(botaoDeletar);
 
         botaoAtualizar = new JButton("Atualizar");
         painel.add(botaoAtualizar);
+
         return painel;
     }
 
