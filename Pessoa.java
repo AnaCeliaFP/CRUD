@@ -78,11 +78,22 @@ public class Pessoa {
 
     //atualiza e escreve no arquivo
     public void atualizar(Pessoa pessoaAtualizada, String[] novosDados) {
-        pessoaAtualizada.matricula = novosDados[0];
-        pessoaAtualizada.nome = novosDados[1];
-        pessoaAtualizada.email = novosDados[2];
-        pessoaAtualizada.senha = novosDados[3];
-        pessoaAtualizada.cargo = novosDados[4];
+
+        if (!novosDados[0].isEmpty())
+            pessoaAtualizada.matricula = novosDados[0];
+
+        if (!novosDados[1].isEmpty())
+            pessoaAtualizada.nome = novosDados[1];
+
+        if (!novosDados[2].isEmpty())
+            pessoaAtualizada.email = novosDados[2];
+
+        if (!novosDados[3].isEmpty())
+            pessoaAtualizada.senha = novosDados[3];
+
+        if (!novosDados[4].isEmpty())
+            pessoaAtualizada.cargo = novosDados[4];
+
         pessoaAtualizada.atualizaSetorTurma(novosDados);
 
         try (BufferedWriter atualiza = new BufferedWriter(new FileWriter("pessoal.csv"))) {

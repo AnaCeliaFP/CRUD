@@ -11,7 +11,7 @@ public class Crud extends JFrame {
     private GridBagLayout layout = new GridBagLayout();
     private GridBagConstraints restricoes = new GridBagConstraints();
 
-    private JTextField novaMatricula, novoNome, novoEmail, novoCargo, novaTurma, novoSetor;
+    private JTextField novaMatricula, novoNome, novoEmail, novaSenha, novoCargo, novaTurma, novoSetor;
     private JButton botaoSalvar, botaoDeletar, botaoAtualizar, botaoProcurar;
 
     //imprime a tabela
@@ -52,7 +52,7 @@ public class Crud extends JFrame {
 
     //imprime o formulario de cadastro
     private JPanel cadastrarUsuario(){
-        JPanel painel = new JPanel(new GridLayout(7, 2, 10, 10));
+        JPanel painel = new JPanel(new GridLayout(8, 2, 10, 10));
 
         painel.add(new JLabel("Matricula"));
         novaMatricula = new JTextField();
@@ -65,6 +65,10 @@ public class Crud extends JFrame {
         painel.add(new JLabel("Email"));
         novoEmail = new JTextField();
         painel.add(novoEmail);
+    
+        painel.add(new JLabel("Senha"));
+        novaSenha = new JTextField();
+        painel.add(novaSenha);
 
         painel.add(new JLabel("Cargo"));
         novoCargo = new JTextField();
@@ -87,14 +91,41 @@ public class Crud extends JFrame {
             String matricula = novaMatricula.getText();
             String nome = novoNome.getText();
             String email = novoEmail.getText();
+            String senha = novaSenha.getText();
             String cargo = novoCargo.getText();
             String turma = novaTurma.getText();
             String setor = novoSetor.getText();
 
-            //para nao deixar enviar vazio
-            if (matricula.isEmpty() || nome.isEmpty() || email.isEmpty() || cargo.isEmpty() || turma.isEmpty() || setor.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Preencha todos os campos!");
+            //Para não deixar mandar sem preencher
+            if (matricula.isEmpty() || nome.isEmpty() || email.isEmpty() || senha.isEmpty() || cargo.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "Preencha os campos obrigatórios!");
                 return;
+            }
+
+            //Validação específica por cargo
+            switch (cargo.trim().toLowerCase()) {
+
+                case "discente":
+                    if (turma.isEmpty()) {
+                        JOptionPane.showMessageDialog(null, "Discente precisa de turma!");
+                        return;
+                    }
+                    break;
+
+                case "geral":
+                    if (setor.isEmpty()) {
+                        JOptionPane.showMessageDialog(null, "Geral precisa de setor!");
+                        return;
+                    }
+                    break;
+
+                case "docente":
+                    // não precisa validar turma nem setor
+                    break;
+
+                default:
+                    JOptionPane.showMessageDialog(null, "Cargo inválido!");
+                    return;
             }
 
             JOptionPane.showMessageDialog(null, "Salvo!");
@@ -142,6 +173,44 @@ public class Crud extends JFrame {
 
         botaoAtualizar = new JButton("Atualizar");
         painel.add(botaoAtualizar);
+
+        botaoAtualizar.addActionListener(e -> {
+            int linha = tabela.getSelectedRow(); //Qual linha o usuário clicou
+
+            //Nada selecionado
+            if (linha == -1) {
+                JOptionPane.showMessageDialog(null, "Selecione uma pessoa!");
+                return;
+            }
+
+            //Pega a pessoa atual (antes de editar)
+            Pessoa p = Pessoa.listaPessoa.get(linha);
+
+            //Lê os novos dados dos campos
+            String[] novosDados = {
+                novaMatricula.getText(),
+                novoNome.getText(),
+                novoEmail.getText(),
+                novaSenha.getText(),
+                novoCargo.getText(),
+                novaTurma.getText(),
+                novoSetor.getText()
+            };
+
+            //Confirmação
+            int opcao = JOptionPane.showConfirmDialog(
+                null,
+                "Tem certeza que deseja atualizar " + p.getNome() + "?",
+                "Confirmação",
+                JOptionPane.YES_NO_OPTION
+            );
+
+            if (opcao == JOptionPane.YES_OPTION) {
+                p.atualizar(p, novosDados);
+                atualizarTabela(); 
+                JOptionPane.showMessageDialog(null, "Atualizado!");
+            }
+        });
 
         return painel;
     }
