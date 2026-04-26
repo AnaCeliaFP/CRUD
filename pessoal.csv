@@ -1,4 +1,4 @@
-matrícula;nome;email;senha;cargo;turma;setor
+matricula;nome;email;senha;cargo;turma;setor
 13432;Rica Ashwood;rashwood0@unc.edu;Dm7f8sKVFd;Geral;;Secretaria
 95187;Carlota McNevin;cmcnevin4@vk.com;5ySSLEMF;Geral;;Estágio
 80068;Evita Breton;ebreton7@businessweek.com;ZxlLTDTwh6ng;Geral;;Biblioteca
@@ -101,3 +101,4 @@ matrícula;nome;email;senha;cargo;turma;setor
 94697;Daryle Buzza;dbuzza2c@chronoengine.com;lfYV0kFcDS;Docente;;
 67243;Joey Teanby;jteanby2i@huffingtonpost.com;SkoHEvWhiPC;Docente;;
 62243;Joey Teanby;a@a;123;Docente;;
+284;Vitor;vitor@gmail;137;Geral;;Secretaria
