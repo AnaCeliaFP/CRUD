@@ -15,6 +15,7 @@ public class Crud extends JFrame {
     private JButton botaoSalvar, botaoDeletar, botaoAtualizar, botaoProcurar;
 
     //imprime a tabela
+
     private JScrollPane tabela() {
         String[] coluna = {"Matricula", "Nome", "Email", "Cargo", "Senha", "Turma", "Setor"};
 
