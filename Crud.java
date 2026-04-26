@@ -25,22 +25,14 @@ public class Crud extends JFrame {
             }
         };
 
-        
-
-        for (Pessoa p : Pessoa.listaPessoa) {
-            String[] linha = {
-                p.getMatricula(), p.getNome(), p.getEmail(),
-                p.getCargo(), p.getSenha(), p.getTurma(), p.getSetor()
-            };
-            modelo.addRow(linha);
-        }
+        atualizarTabela(); // preenche a tabela com os dados da listaPessoa 
 
         tabela = new JTable(modelo);
         return new JScrollPane(tabela);
     }
 
     private void atualizarTabela() {
-        modelo.setRowCount(0);
+        modelo.setRowCount(0); //limpa a tabela
 
         for (Pessoa p : Pessoa.listaPessoa) {
             String[] linha = {
@@ -104,31 +96,39 @@ public class Crud extends JFrame {
                 return;
             }
 
-            //Validação específica por cargo
-            switch (cargo.trim().toLowerCase()) {
+            Pessoa novaPessoa = null;
 
-                case "discente":
-                    if (turma.isEmpty()) {
-                        JOptionPane.showMessageDialog(null, "Discente precisa de turma!");
-                        return;
-                    }
-                    break;
+        switch (cargo.trim().toLowerCase()) {
 
-                case "geral":
-                    if (setor.isEmpty()) {
-                        JOptionPane.showMessageDialog(null, "Geral precisa de setor!");
-                        return;
-                    }
-                    break;
-
-                case "docente":
-                    // não precisa validar turma nem setor
-                    break;
-
-                default:
-                    JOptionPane.showMessageDialog(null, "Cargo inválido!");
+            case "discente":
+                if (turma.isEmpty()) {
+                    JOptionPane.showMessageDialog(null, "Discente precisa de turma!");
                     return;
-            }
+                }
+                novaPessoa = new Discente(matricula, nome, email, senha, cargo, turma);
+                break;
+
+            case "geral":
+                if (setor.isEmpty()) {
+                    JOptionPane.showMessageDialog(null, "Geral precisa de setor!");
+                    return;
+                }
+                novaPessoa = new Geral(matricula, nome, email, senha, cargo, setor);
+                break;
+
+            case "docente":
+                novaPessoa = new Docente(matricula, nome, email, senha, cargo);
+                break;
+
+            default:
+                JOptionPane.showMessageDialog(null, "Cargo inválido!");
+                return;
+        }
+            
+            //pra salvar na lista e no arquivo
+            Pessoa.inserir(novaPessoa);
+
+            atualizarTabela();//atualiza a tabela com o novo cadastro
 
             JOptionPane.showMessageDialog(null, "Salvo!");
             }
@@ -142,6 +142,7 @@ public class Crud extends JFrame {
         JPanel painel = new JPanel(new GridLayout(7, 2, 10, 10));
 
         botaoDeletar = new JButton("Deletar");
+        botaoAtualizar = new JButton("Atualizar");
 
         botaoDeletar.addActionListener(e -> {
             int linha = tabela.getSelectedRow(); //Qual linha o usuário clicou
@@ -270,5 +271,4 @@ public class Crud extends JFrame {
     }
 }
 
-//teste commit
 
