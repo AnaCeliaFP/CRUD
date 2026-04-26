@@ -137,6 +137,18 @@ public class Pessoa {
         }
     }
 
+    public static Pessoa buscarPorMatricula (String matricula){
+        for (int i = 0; i < listaPessoa.size(); i++) {
+            Pessoa p = listaPessoa.get(i);
+
+            if(p.getMatricula().equals(matricula)){
+                return p;
+            }
+        }
+        
+        return null;
+    }
+
     public void atualizaSetorTurma(String[] dados){}
 
 	public String getMatricula(){
