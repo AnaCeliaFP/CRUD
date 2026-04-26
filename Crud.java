@@ -25,6 +25,8 @@ public class Crud extends JFrame {
             }
         };
 
+        
+
         for (Pessoa p : Pessoa.listaPessoa) {
             String[] linha = {
                 p.getMatricula(), p.getNome(), p.getEmail(),
@@ -267,3 +269,6 @@ public class Crud extends JFrame {
         aplicacao.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
     }
 }
+
+//teste commit
+
