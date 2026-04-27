@@ -1,7 +1,7 @@
 import java.awt.*;
 import java.awt.event.*;
-
 import javax.swing.*;
+import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 
 public class Crud extends JFrame {
@@ -24,14 +24,7 @@ public class Crud extends JFrame {
                 return false;
             }
         };
-
-        for (Pessoa p : Pessoa.listaPessoa) {
-            String[] linha = {
-                p.getMatricula(), p.getNome(), p.getEmail(),
-                p.getCargo(), p.getSenha(), p.getTurma(), p.getSetor()
-            };
-            modelo.addRow(linha);
-        }
+        atualizarTabela();
 
         tabela = new JTable(modelo);
         return new JScrollPane(tabela);
@@ -40,19 +33,21 @@ public class Crud extends JFrame {
     private void atualizarTabela() {
         modelo.setRowCount(0);
 
-        for (Pessoa p : Pessoa.listaPessoa) {
+        for(int i=0; i<Pessoa.listaPessoa.size(); i++){
+            Pessoa p = Pessoa.listaPessoa.get(i);            
             String[] linha = {
-                p.getMatricula(), p.getNome(), p.getEmail(),
-                p.getCargo(), p.getSenha(), p.getTurma(), p.getSetor()
+                p.getMatricula(), p.getNome(), p.getEmail(), p.getCargo(), p.getSenha(), p.getTurma(), p.getSetor()
             };
             modelo.addRow(linha);
         }
     }
 
-
-    //imprime o formulario de cadastro
-    private JPanel cadastrarUsuario(){
-        JPanel painel = new JPanel(new GridLayout(8, 2, 10, 10));
+    //imprime o formulario
+    private JPanel formulario(){
+        JPanel painel = new JPanel(new GridLayout(7, 2, 10, 10));
+        TitledBorder titulo = BorderFactory.createTitledBorder("Formulário");
+        titulo.setTitleJustification(TitledBorder.CENTER);
+        painel.setBorder(titulo);
 
         painel.add(new JLabel("Matricula"));
         novaMatricula = new JTextField();
@@ -82,12 +77,18 @@ public class Crud extends JFrame {
         novoSetor = new JTextField();
         painel.add(novoSetor);
 
-        botaoSalvar = new JButton("Salvar");
-        painel.add(new JLabel()); 
+        return painel;
+    }
+
+    private JPanel inserir(){
+        JPanel painel = new JPanel();
+        botaoSalvar = new JButton("Inserir");
+        botaoSalvar.setPreferredSize(new Dimension(100, 50));
         painel.add(botaoSalvar);
 
         botaoSalvar.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e){
+            @Override
+            public void actionPerformed(ActionEvent e) {
             String matricula = novaMatricula.getText();
             String nome = novoNome.getText();
             String email = novoEmail.getText();
@@ -95,6 +96,7 @@ public class Crud extends JFrame {
             String cargo = novoCargo.getText();
             String turma = novaTurma.getText();
             String setor = novoSetor.getText();
+            String cargoFormatado = cargo.trim().toLowerCase();
 
             //Para não deixar mandar sem preencher
             if (matricula.isEmpty() || nome.isEmpty() || email.isEmpty() || senha.isEmpty() || cargo.isEmpty()) {
@@ -103,13 +105,13 @@ public class Crud extends JFrame {
             }
 
             //Validação específica por cargo
-            switch (cargo.trim().toLowerCase()) {
-
+            switch (cargoFormatado) {
                 case "discente":
                     if (turma.isEmpty()) {
                         JOptionPane.showMessageDialog(null, "Discente precisa de turma!");
                         return;
                     }
+                    cargo = "Discente";
                     break;
 
                 case "geral":
@@ -117,29 +119,32 @@ public class Crud extends JFrame {
                         JOptionPane.showMessageDialog(null, "Geral precisa de setor!");
                         return;
                     }
+                    cargo = "Geral";
                     break;
 
                 case "docente":
                     // não precisa validar turma nem setor
+                    cargo = "Docente";
                     break;
 
                 default:
                     JOptionPane.showMessageDialog(null, "Cargo inválido!");
                     return;
             }
-
+            String[] novosDados = {matricula, nome, email, senha, cargo, turma, setor};
+            Pessoa.inserir(novosDados);
+            atualizarTabela();
             JOptionPane.showMessageDialog(null, "Salvo!");
             }
         });
-
         return painel;
     }
 
-    //Botoes
-    private JPanel botoesUsuario() {
-        JPanel painel = new JPanel(new GridLayout(7, 2, 10, 10));
-
+    private JPanel deletar(){
+        JPanel painel = new JPanel();
         botaoDeletar = new JButton("Deletar");
+        botaoDeletar.setPreferredSize(new Dimension(100, 50));
+        painel.add(botaoDeletar);
 
         botaoDeletar.addActionListener(new ActionListener() {
             @Override
@@ -172,9 +177,13 @@ public class Crud extends JFrame {
             }
         });
 
-        painel.add(botaoDeletar);
-
+        return painel;
+    }
+    
+    private JPanel atualizar() {
+        JPanel painel = new JPanel();
         botaoAtualizar = new JButton("Atualizar");
+        botaoAtualizar.setPreferredSize(new Dimension(100, 50));
         painel.add(botaoAtualizar);
 
         botaoAtualizar.addActionListener(new ActionListener() {
@@ -190,6 +199,14 @@ public class Crud extends JFrame {
 
                 //Pega a pessoa atual (antes de editar)
                 Pessoa p = Pessoa.listaPessoa.get(linha);
+                String cargo = p.getCargo();
+                String cargoFormatado = cargo.trim().toLowerCase();
+                String novoCargoFormatado = novoCargo.getText().trim().toLowerCase();
+
+                if(!novoCargoFormatado.isEmpty() && !novoCargoFormatado.equals(cargoFormatado)){
+                    JOptionPane.showMessageDialog(null, "O cargo não pode ser alterado!");
+                    return;
+                } 
 
                 //Lê os novos dados dos campos
                 String[] novosDados = {
@@ -197,7 +214,7 @@ public class Crud extends JFrame {
                     novoNome.getText(),
                     novoEmail.getText(),
                     novaSenha.getText(),
-                    novoCargo.getText(),
+                    cargo,
                     novaTurma.getText(),
                     novoSetor.getText()
                 };
@@ -217,15 +234,15 @@ public class Crud extends JFrame {
                 }
             }
         });
-
         return painel;
     }
 
     private JPanel procurarUsuario(){
-        JPanel painel = new JPanel(new GridLayout(7, 2, 10, 10));
+        JPanel painel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        painel.setBorder(BorderFactory.createTitledBorder("Procurar"));
 
-        painel.add(new JLabel("Procurar matricula: "));
-        JTextField campoDeBusca = new JTextField();
+        painel.add(new JLabel("Matricula completa: "));
+        JTextField campoDeBusca = new JTextField(10);
         painel.add(campoDeBusca);
 
         botaoProcurar = new JButton("Procurar");
@@ -259,7 +276,7 @@ public class Crud extends JFrame {
         return painel;
     }
 
-        private void adicionarComponente(Component componente, int linha, int coluna, int largura, int altura){
+    private void adicionarComponente(Component componente, int linha, int coluna, int largura, int altura){
         //configura as restricoes do GridBagConstraints
         restricoes.gridx = coluna;
         restricoes.gridy = linha;
@@ -276,16 +293,33 @@ public class Crud extends JFrame {
         container.add(componente);
     }
 
+    private JPanel orientacoes(){
+        JPanel painel = new JPanel(new GridLayout(3, 1, 10, 10));
+        TitledBorder titulo = BorderFactory.createTitledBorder("Orientações para uso");
+        titulo.setTitleJustification(TitledBorder.CENTER);
+        painel.setBorder(titulo);
+
+        painel.add(new JLabel("Para atualizar, selecione uma pessoa na tabela e escreva no formulário.  ATENÇÃO: Não é possivel atualizar o cargo."));
+        painel.add(new JLabel("Para deletar, selecione uma pessoa na tabela."));
+        painel.add(new JLabel("Para procurar por um usuário, a matricula preenchida deve estar completa."));
+
+        return painel;
+    }
+
     public Crud(){
         super("JAVA CRUD");
         container.setLayout(layout);
-        adicionarComponente(tabela(), 0, 0, 3, 1);
-        adicionarComponente(cadastrarUsuario(), 1, 0, 1, 1);
-        adicionarComponente(botoesUsuario(), 1, 1, 1, 1);
-        adicionarComponente(procurarUsuario(), 2, 0, 3, 1);
+        adicionarComponente(tabela(), 0, 4, 3, 1);
+        adicionarComponente(formulario(), 0, 0, 3, 1);
+        adicionarComponente(inserir(), 1, 0, 1, 1);
+        adicionarComponente(atualizar(), 1, 1, 1, 1);
+        adicionarComponente(deletar(), 1, 2, 1, 1);
+        adicionarComponente(new JLabel(), 1, 3, 1, 1);
+        adicionarComponente(procurarUsuario(), 1, 4,1, 1);
+        adicionarComponente(orientacoes(), 2, 0,5, 1);
 
-        setSize(900, 700);
-        setLocation(600, 200);
+        setSize(1200, 800);
+        setLocation(0, 0);
         setVisible(true);
         setResizable(false);
     }
@@ -297,4 +331,3 @@ public class Crud extends JFrame {
         aplicacao.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
     }
 }
-

@@ -53,28 +53,73 @@ public class Pessoa {
         }
     }
 
+    //coloca todos em ordem
+    private static void organizarLista(){
+        List<Pessoa> discente = new ArrayList<>();
+        List<Pessoa> geral = new ArrayList<>();
+        List<Pessoa> docente = new ArrayList<>();
+
+        for (int i=0; i<listaPessoa.size(); i++) {
+            switch (listaPessoa.get(i).getCargo()) {
+                case "Discente":
+                    discente.add(listaPessoa.get(i));
+                    break;
+
+                case "Geral":
+                    geral.add(listaPessoa.get(i));
+                    break;
+
+                case "Docente":
+                    docente.add(listaPessoa.get(i));
+                    break;
+                }
+        }
+        listaPessoa.clear();
+
+        listaPessoa.addAll(geral);
+        listaPessoa.addAll(discente);
+        listaPessoa.addAll(docente);
+    }
+
     //Inserir a pessoa na lista
-    public static void inserir(Pessoa novaPessoa){
+    public static void inserir(String[] novosDados){
+        String matricula = novosDados[0];
+        String nome = novosDados[1];
+        String email = novosDados[2];
+        String senha = novosDados[3];
+        String cargo = novosDados[4];
+        String turma = novosDados[5];
+        String setor = novosDados[6];
         //adiciona na lista
-        listaPessoa.add(novaPessoa);
+        switch (cargo) {
+            case "Discente":
+                listaPessoa.add(new Discente(matricula, nome, email, senha, cargo, turma));
+                break;
+
+            case "Geral":
+                listaPessoa.add(new Geral(matricula, nome, email, senha, cargo, setor));
+                break;
+
+            case "Docente":
+                listaPessoa.add(new Docente(matricula, nome, email, senha, cargo));
+                break;
+        }
+        organizarLista();
 
         //escreve no arquivo
-        try(BufferedWriter escreve = new BufferedWriter(new FileWriter("pessoal.csv"))){
-            escreve.write("matricula;nome;email;senha;cargo;turma;setor");
-            escreve.newLine();
-
-            for(int i=0; i< listaPessoa.size(); i++){
+        try (BufferedWriter atualiza = new BufferedWriter(new FileWriter("pessoal.csv"))) {
+            atualiza.write("matrícula;nome;email;senha;cargo;turma;setor");
+            atualiza.newLine();
+            for (int i=0; i<listaPessoa.size(); i++) {
                 Pessoa p = listaPessoa.get(i);
+                String linha = p.matricula + ";" + p.nome + ";" + p.email + ";" + p.senha + ";" + p.cargo + ";" + p.getTurma() + ";" + p.getSetor();
 
-                String linha = p.matricula + ";" + p.nome + ";" + p.email + ";" +
-                   p.senha + ";" + p.cargo + ";" +
-                   p.getTurma() + ";" + p.getSetor();
-
-                escreve.write(linha);
-                escreve.newLine();
+                atualiza.write(linha);
+                atualiza.newLine();
             }
-        } catch(IOException e){
-            System.out.println("Erro ao inserir no arquivo");
+
+        } catch (IOException e) {
+            System.out.println("Erro ao escrever no arquivo");
         }
     }
     
@@ -104,31 +149,34 @@ public class Pessoa {
     //atualiza e escreve no arquivo
     public void atualizar(Pessoa pessoaAtualizada, String[] novosDados) {
 
-        if (!novosDados[0].isEmpty())
+        if (!novosDados[0].isEmpty()){
             pessoaAtualizada.matricula = novosDados[0];
-
-        if (!novosDados[1].isEmpty())
+        }
+        if (!novosDados[1].isEmpty()){
             pessoaAtualizada.nome = novosDados[1];
-
-        if (!novosDados[2].isEmpty())
+        }
+        if (!novosDados[2].isEmpty()){
             pessoaAtualizada.email = novosDados[2];
-
-        if (!novosDados[3].isEmpty())
+        }
+        if (!novosDados[3].isEmpty()){
             pessoaAtualizada.senha = novosDados[3];
-
-        if (!novosDados[4].isEmpty())
-            pessoaAtualizada.cargo = novosDados[4];
-
-        pessoaAtualizada.atualizaSetorTurma(novosDados);
+        }
+        if(novosDados[4].equals("Discente") && !novosDados[5].isEmpty()){
+            pessoaAtualizada.atualizaSetorTurma(novosDados);
+        }
+        if(novosDados[4].equals("Geral") && !novosDados[6].isEmpty()){
+            pessoaAtualizada.atualizaSetorTurma(novosDados);
+        }
+        organizarLista();
 
         try (BufferedWriter atualiza = new BufferedWriter(new FileWriter("pessoal.csv"))) {
             atualiza.write("matrícula;nome;email;senha;cargo;turma;setor");
             atualiza.newLine();
             for (int i=0; i<listaPessoa.size(); i++) {
                 Pessoa p = listaPessoa.get(i);
-                String novaLinha = p.matricula + ";" + p.nome + ";" + p.email + ";" + p.senha + ";" + p.cargo + ";" + p.getTurma() + ";" + p.getSetor();
+                String linha = p.matricula + ";" + p.nome + ";" + p.email + ";" + p.senha + ";" + p.cargo + ";" + p.getTurma() + ";" + p.getSetor();
 
-                atualiza.write(novaLinha);
+                atualiza.write(linha);
                 atualiza.newLine();
             }
 

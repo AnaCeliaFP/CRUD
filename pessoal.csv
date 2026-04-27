@@ -1,4 +1,4 @@
-matricula;nome;email;senha;cargo;turma;setor
+matr�cula;nome;email;senha;cargo;turma;setor
 13432;Rica Ashwood;rashwood0@unc.edu;Dm7f8sKVFd;Geral;;Secretaria
 95187;Carlota McNevin;cmcnevin4@vk.com;5ySSLEMF;Geral;;Estágio
 80068;Evita Breton;ebreton7@businessweek.com;ZxlLTDTwh6ng;Geral;;Biblioteca
@@ -66,6 +66,7 @@ matricula;nome;email;senha;cargo;turma;setor
 99957;Amara Bax;abax2o@geocities.jp;iwU8XpcRW;Discente;CAM2;
 35981;Maddy Pacitti;mpacitti2p@noaa.gov;SJYSS0;Discente;CAM1;
 82912;Merilee Garth;mgarth2r@reference.com;8vRov7mPsE;Discente;CAM1;
+13246;Adel Comberbach;b@b;123;Discente;CAM2;
 33499;Karlis Winterbourne;kwinterbourne1@unicef.org;j3sbil6l;Docente;;
 87156;Alanah Reuss;areuss3@sourceforge.net;LQ27EVRhSR4g;Docente;;
 48742;Ada Trayte;atrayte5@ox.ac.uk;BOGZLTh;Docente;;
@@ -87,7 +88,6 @@ matricula;nome;email;senha;cargo;turma;setor
 91583;Tamarah Quinnette;tquinnette1a@bloglines.com;EeYwvu1a;Docente;;
 79490;Teirtza Hughman;thughman1c@phpbb.com;6E4HqJJf;Docente;;
 3079;Melody Pleaden;mpleaden1i@admin.ch;hGDbPGFLCKhS;Docente;;
-13246;Adel Comberbach;b@b;123;Discente;CAM2;
 35694;Rosabelle Boldra;rboldra1l@blogtalkradio.com;eH0Rksqw;Docente;;
 29574;Read Polkinghorne;rpolkinghorne1o@narod.ru;YCGOrAE;Docente;;
 84445;Nataline Mulroy;nmulroy1q@army.mil;jhTCM1o2;Docente;;
@@ -101,4 +101,3 @@ matricula;nome;email;senha;cargo;turma;setor
 94697;Daryle Buzza;dbuzza2c@chronoengine.com;lfYV0kFcDS;Docente;;
 67243;Joey Teanby;jteanby2i@huffingtonpost.com;SkoHEvWhiPC;Docente;;
 62243;Joey Teanby;a@a;123;Docente;;
-284;Vitor;vitor@gmail;137;Geral;;Secretaria
