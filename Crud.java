@@ -21,20 +21,21 @@ public class Crud extends JFrame {
         modelo = new DefaultTableModel(coluna, 0){
             @Override
             public boolean isCellEditable(int row, int column){
-                return false;
+                return false; //impede edição direta
             }
         };
-        atualizarTabela();
+        atualizarTabela(); //preenche a tabela com os dados da listaPessoa
 
         tabela = new JTable(modelo);
         return new JScrollPane(tabela);
     }
 
+    //atualiza os dados exibidos da tabela
     private void atualizarTabela() {
-        modelo.setRowCount(0);
+        modelo.setRowCount(0); //limpa tabela
 
-        for(int i=0; i<Pessoa.listaPessoa.size(); i++){
-            Pessoa p = Pessoa.listaPessoa.get(i);            
+        for(int i=0; i<Operacoes.listaPessoa.size(); i++){
+            Pessoa p = Operacoes.listaPessoa.get(i);            
             String[] linha = {
                 p.getMatricula(), p.getNome(), p.getEmail(), p.getCargo(), p.getSenha(), p.getTurma(), p.getSetor()
             };
@@ -86,9 +87,11 @@ public class Crud extends JFrame {
         botaoSalvar.setPreferredSize(new Dimension(100, 50));
         painel.add(botaoSalvar);
 
+        //botão que insere uma nova pessoa
         botaoSalvar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+            //pega os dados do furmulario
             String matricula = novaMatricula.getText();
             String nome = novoNome.getText();
             String email = novoEmail.getText();
@@ -131,8 +134,9 @@ public class Crud extends JFrame {
                     JOptionPane.showMessageDialog(null, "Cargo inválido!");
                     return;
             }
+            //envia para Operações
             String[] novosDados = {matricula, nome, email, senha, cargo, turma, setor};
-            Pessoa.inserir(novosDados);
+            Operacoes.inserir(novosDados);
             atualizarTabela();
             JOptionPane.showMessageDialog(null, "Salvo!");
             }
@@ -140,6 +144,7 @@ public class Crud extends JFrame {
         return painel;
     }
 
+    //remove a pessoa selecionada na tabela
     private JPanel deletar(){
         JPanel painel = new JPanel();
         botaoDeletar = new JButton("Deletar");
@@ -158,7 +163,7 @@ public class Crud extends JFrame {
                 }
 
                 //Pega os dados da pessoa selecionada
-                Pessoa p = Pessoa.listaPessoa.get(linha);
+                Pessoa p = Operacoes.listaPessoa.get(linha);
                 String nome = p.getNome();
 
                 //Confirmação
@@ -170,7 +175,7 @@ public class Crud extends JFrame {
                 );
 
                 if (opcao == JOptionPane.YES_OPTION) {
-                    Pessoa.deletar(p);
+                    Operacoes.deletar(p);
                     atualizarTabela();
                     JOptionPane.showMessageDialog(null, "Deletado!");
                 }
@@ -180,6 +185,7 @@ public class Crud extends JFrame {
         return painel;
     }
     
+    //atualiza os dados da pessoa selecionada na tabela
     private JPanel atualizar() {
         JPanel painel = new JPanel();
         botaoAtualizar = new JButton("Atualizar");
@@ -198,7 +204,7 @@ public class Crud extends JFrame {
                 }
 
                 //Pega a pessoa atual (antes de editar)
-                Pessoa p = Pessoa.listaPessoa.get(linha);
+                Pessoa p = Operacoes.listaPessoa.get(linha);
                 String cargo = p.getCargo();
                 String cargoFormatado = cargo.trim().toLowerCase();
                 String novoCargoFormatado = novoCargo.getText().trim().toLowerCase();
@@ -228,7 +234,7 @@ public class Crud extends JFrame {
                 );
 
                 if (opcao == JOptionPane.YES_OPTION) {
-                    p.atualizar(p, novosDados);
+                    Operacoes.atualizar(p, novosDados);
                     atualizarTabela(); 
                     JOptionPane.showMessageDialog(null, "Atualizado!");
                 }
@@ -254,7 +260,8 @@ public class Crud extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 String matricula = campoDeBusca.getText();
 
-                Pessoa p = Pessoa.buscarPorMatricula(matricula);
+                //busca a pessoa pela matricula usando o método buscarPorMatricula da classe Operacoes
+                Pessoa p = Operacoes.buscarPorMatricula(matricula);
 
                 if (p == null) {
                     JOptionPane.showMessageDialog(null, "Pessoa não encontrada!");
@@ -276,6 +283,7 @@ public class Crud extends JFrame {
         return painel;
     }
 
+    //adiciona os componentes na tela de forma organizada usando GridBagLayout
     private void adicionarComponente(Component componente, int linha, int coluna, int largura, int altura){
         //configura as restricoes do GridBagConstraints
         restricoes.gridx = coluna;
@@ -293,6 +301,7 @@ public class Crud extends JFrame {
         container.add(componente);
     }
 
+    //painel com orientações para o usuário
     private JPanel orientacoes(){
         JPanel painel = new JPanel(new GridLayout(3, 1, 10, 10));
         TitledBorder titulo = BorderFactory.createTitledBorder("Orientações para uso");
@@ -306,6 +315,7 @@ public class Crud extends JFrame {
         return painel;
     }
 
+    //construtor da classe Crud, onde é organizado os componentes na tela
     public Crud(){
         super("JAVA CRUD");
         container.setLayout(layout);
@@ -318,7 +328,9 @@ public class Crud extends JFrame {
         adicionarComponente(procurarUsuario(), 1, 4,1, 1);
         adicionarComponente(orientacoes(), 2, 0,5, 1);
 
-        setSize(1200, 800);
+        //configurações da janela
+        setSize(900, 700);
+        //centraliza a janela
         setLocation(0, 0);
         setVisible(true);
         setResizable(false);
@@ -326,7 +338,7 @@ public class Crud extends JFrame {
 
 
     public static void main( String args[] ){
-        Pessoa.lerArquivo();
+        Operacoes.lerArquivo();
         Crud aplicacao = new Crud();
         aplicacao.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
     }
