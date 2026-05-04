@@ -317,6 +317,7 @@ public class Crud extends JFrame {
     }
 
     //adiciona os componentes na tela de forma organizada usando GridBagLayout
+    //Fonte da função: RIGO, Wanderson. Componentes da Interface Gráfica da Linguagem Java.
     private void adicionarComponente(Component componente, int linha, int coluna, int largura, int altura){
         //configura as restricoes do GridBagConstraints
         restricoes.gridx = coluna;
