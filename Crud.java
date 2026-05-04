@@ -134,9 +134,15 @@ public class Crud extends JFrame {
 
             //Pega a pessoa atual (antes de editar)
             Pessoa p = Operacoes.listaPessoa.get(linha);
+            String matricula = novaMatricula.getText();
             String cargo = p.getCargo();
             String cargoFormatado = cargo.trim().toLowerCase();
             String novoCargoFormatado = novoCargo.getText().trim().toLowerCase();
+
+            if(!matricula.isEmpty()){
+                JOptionPane.showMessageDialog(null, "A matricula não pode ser alterada!");
+                return;
+            } 
 
             if(!novoCargoFormatado.isEmpty() && !novoCargoFormatado.equals(cargoFormatado)){
                 JOptionPane.showMessageDialog(null, "O cargo não pode ser alterado!");
@@ -335,7 +341,7 @@ public class Crud extends JFrame {
         titulo.setTitleJustification(TitledBorder.CENTER);
         painel.setBorder(titulo);
 
-        painel.add(new JLabel("Para atualizar, selecione uma pessoa na tabela e escreva no formulário.  ATENÇÃO: Não é possivel atualizar o cargo."));
+        painel.add(new JLabel("Para atualizar, selecione uma pessoa na tabela e escreva no formulário.  ATENÇÃO: Não é possivel atualizar a matricula e o cargo."));
         painel.add(new JLabel("Para deletar, selecione uma pessoa na tabela."));
         painel.add(new JLabel("Para procurar por um usuário, a matricula preenchida deve estar completa."));
 

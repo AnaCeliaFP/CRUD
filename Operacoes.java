@@ -140,10 +140,6 @@ public class Operacoes {
     
     //atualiza e escreve no arquivo
     public static void atualizar(Pessoa pessoaAtualizada, String[] novosDados) {
-
-        if (!novosDados[0].isEmpty()){
-            pessoaAtualizada.matricula = novosDados[0];
-        }
         if (!novosDados[1].isEmpty()){
             pessoaAtualizada.nome = novosDados[1];
         }
